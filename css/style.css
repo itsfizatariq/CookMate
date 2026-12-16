@@ -1,0 +1,154 @@
+:root{--cream:#fff8ef;--brown:#382b25;--muted:#6b5b50;--brand:#a7442e;--green:#45634a;--line:#e5d8ca;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--brown);font:16px/1.6 system-ui,Segoe UI,sans-serif}a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}button,input,select,textarea{font:inherit}button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:10px 18px;border:2px solid var(--brand);border-radius:12px;background:var(--brand);color:white;font-weight:650;cursor:pointer;text-decoration:none}button:hover,.btn:hover{filter:brightness(.9);text-decoration:none}.secondary{background:transparent;color:var(--brand)}.small{padding:6px 12px;font-size:14px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #45634a;outline-offset:3px}header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{max-width:1320px;margin:auto;min-height:80px;padding:12px 28px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}.logo{font-size:29px;font-weight:850;color:var(--brown);letter-spacing:-1px;margin-right:auto}.logo span{color:var(--brand)}nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}nav a{color:var(--brown);font-weight:600;font-size:15px}nav a.active{color:var(--brand);text-decoration:underline;text-underline-offset:5px}.menu{display:none}main{max-width:1280px;margin:auto;padding:42px 28px 70px;min-height:75vh}h1,h2,h3{line-height:1.2;margin:0 0 16px}h1{font-size:clamp(32px,5vw,56px);letter-spacing:-1.6px}h2{font-size:28px}h3{font-size:20px}p{margin:0 0 18px}.muted{color:var(--muted)}.eyebrow{font-size:13px;font-weight:800;letter-spacing:2px;color:var(--green);text-transform:uppercase}.hero{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;min-height:530px}.hero p{font-size:20px;max-width:570px}.hero-art{height:440px;border-radius:30px;background:#e9d9bd;overflow:hidden}.hero-art img,.food img{width:100%;height:100%;object-fit:cover;display:block}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}.section{margin-top:48px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.card,.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 20px #382b2508}.recipe{padding:0;overflow:hidden}.food{height:210px;background:#efdfc7}.recipe .content{padding:20px}.tag{display:inline-block;background:#e8efe4;color:#34513a;border-radius:20px;padding:4px 11px;font-size:13px;font-weight:650;margin-bottom:10px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:14px;align-items:end;margin:26px 0}label{display:block;font-weight:650;margin-bottom:6px}input,select,textarea{width:100%;border:1px solid #9d8e82;border-radius:9px;background:white;color:var(--brown);padding:12px;min-height:46px}textarea{min-height:115px;resize:vertical}input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--green)}.field{margin-bottom:18px}.form{max-width:600px;margin:0 auto}.error{color:#9d2a20;font-weight:600;font-size:14px}.notice{padding:12px 16px;border-radius:10px;background:#e4f0e2;color:#294c30;margin:12px 0}.notice.error{background:#fce4df;color:#8d2018}.toast{position:fixed;bottom:24px;right:24px;max-width:calc(100% - 48px);z-index:10;box-shadow:0 4px 24px #0002}.detail{display:grid;grid-template-columns:1fr 1fr;gap:30px}.detail .food{height:390px;border-radius:18px;overflow:hidden}.listrow{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.listrow:last-child{border:0}.listrow .grow{flex:1}.checked{text-decoration:line-through;color:var(--muted)}.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.day{padding:12px;min-width:0}.slot{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.slot select{font-size:14px;padding:6px}.slot button{margin-top:6px}.empty{text-align:center;padding:42px}.stats{display:flex;gap:20px;flex-wrap:wrap}.stats .panel{flex:1;min-width:150px}footer{border-top:1px solid var(--line);background:white;padding:26px;text-align:center;color:var(--muted)}dialog{border:1px solid var(--line);border-radius:18px;max-width:440px;width:90%;padding:26px;color:var(--brown)}dialog::backdrop{background:#0007}.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:white;z-index:20;padding:10px}ol,ul{padding-left:24px}details{padding:15px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:700}@media(max-width:1000px){.week{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.nav{gap:12px}.hero{gap:24px}.hero-art{height:350px}}@media(max-width:680px){main{padding:26px 16px 45px}.nav{padding:10px 16px}.menu{display:inline-flex}.nav nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0}.nav nav.open{display:flex}.nav nav a{padding:10px}.hero,.detail,.grid,.filters,.week{grid-template-columns:1fr}.hero{min-height:0}.hero-art{height:280px}.detail .food{height:260px}.hero p{font-size:18px}.day{padding:18px}.food{height:220px}.actions{gap:8px}.card,.panel{padding:17px}.recipe{padding:0}.section{margin-top:34px}}
+
+/* Home hero photo: responsive crop, preserving original proportions. */
+.hero-art{width:100%;height:auto;aspect-ratio:4/3;min-width:0}
+.hero-art img{object-fit:cover;object-position:center 65%}
+
+/* Recipe photos only: retain existing card and hero layout. */
+.food{overflow:hidden;border-radius:18px 18px 0 0}
+.food img{object-fit:cover;object-position:center}
+.recipe{display:flex;flex-direction:column}
+.recipe .content{flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.recipe .content .row{margin-top:auto}
+.recipe .food{flex-shrink:0}
+.slot .food{height:auto;aspect-ratio:4/3;border-radius:10px;margin:10px 0;min-width:0}
+
+/* Weekly meal planner: match brand colour and give recipe names room. */
+body[data-page="planner"] .day h3{color:var(--brand)}
+body[data-page="planner"] .week{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+body[data-page="planner"] .slot select{min-width:0;padding:6px 24px 6px 8px}
+@media(max-width:680px){body[data-page="planner"] .week{grid-template-columns:minmax(0,1fr)}}
+
+/* Help & About page only */
+body[data-page="help"] main .panel h2 { color: var(--brand); }
+body[data-page="help"] main .panel p { color: var(--brown); }
+body[data-page="help"] main .panel details { border-left: 2px solid transparent; padding-inline: 12px; }
+body[data-page="help"] main .panel summary { color: var(--green); border-radius: 4px; transition: background-color 150ms ease; }
+body[data-page="help"] main .panel summary::marker { color: var(--green); }
+body[data-page="help"] main .panel summary:hover { background-color: var(--cream); }
+body[data-page="help"] main .panel summary:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+body[data-page="help"] main .panel details[open] { background: var(--cream); border-left-color: var(--brand); }
+body[data-page="help"] main .panel details[open] summary,
+body[data-page="help"] main .panel details[open] summary::marker { color: var(--brand); }
+
+/* Shared header: chef-hat branding and single-row navigation. */
+.nav .logo{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;white-space:nowrap;line-height:1.2}
+.nav .logo img{display:block;height:40px;width:auto;flex-shrink:0;object-fit:contain}
+.nav .logo .logo-word{color:var(--brown)}
+.nav{flex-wrap:nowrap}
+.nav nav{flex-wrap:nowrap;white-space:nowrap}
+@media(max-width:760px){.nav{flex-wrap:wrap;gap:12px}.nav .menu{display:inline-flex;flex-shrink:0}.nav nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;white-space:normal}.nav nav.open{display:flex}.nav nav a{padding:10px}}
+@media(max-width:360px){.nav .logo{font-size:24px;gap:6px}.nav .menu{padding-inline:10px}}
+
+/* Accessible validation: only the four account and recipe forms. */
+.validated-form .required-mark{color:#9d2a20;font-weight:700}
+.validated-form .required-note,.validated-form .field-hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.validated-form .field-hint{margin:5px 0 0}
+.validated-form [aria-invalid="true"]{border:2px solid #9d2a20}
+.validated-form .field-error{color:#9d2a20;font-size:14px;font-weight:600;margin:5px 0 0}
+.validated-form .validation-summary{color:#8d2018;background:#fce4df;border:1px solid #9d2a20;border-radius:10px;padding:12px 16px;margin-bottom:18px}
+.validated-form .validation-summary ul{margin:6px 0 0}
+.validated-form .validation-summary a{color:inherit;text-decoration:underline}
+.validated-form [aria-invalid="true"]{scroll-margin-top:110px}
+.recipe-preview{max-width:600px;max-height:85vh;overflow:auto;overflow-wrap:anywhere}
+
+/* Profile recipe management and photo preview. */
+#my-recipes .recipe .content{overflow-wrap:anywhere}
+#my-recipes .recipe .row svg{flex-shrink:0}
+#my-recipes{scroll-margin-top:100px}
+.recipe-preview .food{height:auto;aspect-ratio:4/3;border-radius:12px;overflow:hidden;margin-bottom:16px}
+
+/* Accessible, independent undo notices */
+.undo-stack{position:fixed;bottom:1rem;right:1rem;z-index:1000;width:min(520px,calc(100% - 2rem));display:flex;flex-direction:column;gap:.5rem;max-height:75vh;overflow:auto}.undo-notice{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;background:var(--green);color:white;padding:.75rem 1rem;border-radius:12px;box-shadow:0 4px 18px #0003}.undo-message{flex:1 1 140px;overflow-wrap:anywhere}.undo-notice .undo-action,.undo-notice .undo-close{background:white;color:var(--green);border:2px solid white;min-height:44px;min-width:44px;font-weight:700}.undo-notice .undo-close{padding:4px 10px;font-size:1.25rem}.undo-notice button:focus-visible{outline:3px solid white;outline-offset:3px}.undo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.undo-stack:empty{display:none}
+
+/* Accessible, grouped navigation — desktop disclosures and mobile accordion. */
+.nav nav{gap:8px;align-items:center}
+.nav-group{position:relative}
+.nav nav>a,.nav-toggle{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:0;border-radius:9px;color:var(--brown);background:transparent;font-size:15px;font-weight:600;white-space:nowrap}
+.nav-toggle:hover,.nav nav>a:hover{background:var(--cream);filter:none;text-decoration:none}
+.nav-toggle.active,.nav nav>a.active{color:var(--brand);text-decoration:underline;text-underline-offset:5px}
+.nav-chevron{font-size:18px;line-height:1;display:inline-block}
+.nav-toggle[aria-expanded=true] .nav-chevron{transform:rotate(180deg)}
+.nav-dropdown{position:absolute;top:100%;left:0;min-width:210px;padding:6px;background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 20px #382b251a}
+.nav-dropdown[hidden]{display:none!important}
+.nav-group:last-child .nav-dropdown{left:auto;right:0}
+.nav-dropdown a,.nav-dropdown button{display:flex;width:100%;align-items:center;justify-content:flex-start;min-height:44px;padding:9px 12px;border:0;border-radius:8px;background:transparent;color:var(--brown);font-size:15px;font-weight:600;text-align:left;white-space:normal}
+.nav-dropdown a:hover,.nav-dropdown button:hover{background:var(--cream);filter:none;text-decoration:none}
+.nav-dropdown a.active{color:var(--brand);background:var(--cream)}
+@media(max-width:760px){.nav nav{align-items:stretch;gap:2px;max-height:calc(100dvh - 85px);overflow-y:auto;padding:4px}.nav nav>a,.nav-toggle{width:100%;justify-content:space-between;min-height:48px;padding:10px 12px}.nav-dropdown{position:static;min-width:0;margin:2px 0 4px 12px;box-shadow:none;border-radius:8px}.nav-dropdown a,.nav-dropdown button{min-height:48px}.nav .menu{min-height:44px}}
+@media(max-width:360px){.nav{padding-inline:10px;gap:8px}.nav .logo{font-size:23px}.nav .logo img{height:36px}.nav .menu{padding-inline:8px}}
+
+/* Searchable grouped planner recipe selector */
+.meal-picker-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;text-align:left;padding:10px 12px;color:var(--brown);border-color:#9d8e82;background:white;font-size:14px;font-weight:600;white-space:normal;overflow-wrap:anywhere}
+.meal-picker-trigger span:first-child{min-width:0;flex:1}.meal-picker-trigger span:last-child{flex:none;color:var(--brand)}
+.meal-picker{box-sizing:border-box;width:min(540px,calc(100% - 24px));max-width:540px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:20px;overflow:auto;overscroll-behavior:contain}
+.meal-picker[open]{display:flex;flex-direction:column;gap:8px}.picker-header{display:flex;align-items:center;justify-content:space-between;gap:12px}.picker-header h2{margin:0;font-size:24px}.picker-close{min-width:44px;min-height:44px;padding:4px 12px;font-size:24px}.meal-picker p,.meal-picker label{margin:0}.picker-status{font-size:14px}.picker-list{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px;max-height:55vh}.picker-group h3{background:#e8efe4;color:var(--green);font-size:16px;padding:10px;border-radius:8px;margin:8px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.picker-recommended{font-size:13px;font-weight:600}.picker-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;border:1px solid var(--line);color:var(--brown);text-align:left;white-space:normal;overflow-wrap:anywhere;padding:10px 12px;margin:5px 0;background:white}.picker-option span:first-child{flex:1;min-width:0}.picker-option[aria-pressed=true]{background:#e8efe4;border-color:var(--green)}.picker-current{color:var(--green);font-size:13px}.picker-option:focus-visible{outline-offset:0}.picker-option:hover{background:var(--cream,#fff8ef)}
+
+/* Touch-target refinement: preserve the existing visual system and native controls. */
+button,.btn,.nav nav>a,.nav-toggle{min-width:44px}
+body[data-page="shopping"] .shopping-item{min-height:52px;margin:0;padding:10px 8px;cursor:pointer;border-radius:8px;font-weight:650;gap:12px}
+body[data-page="shopping"] .shopping-item input[type=checkbox]{width:26px;height:26px;min-height:26px;flex:0 0 26px;margin:0;padding:0;cursor:pointer}
+body[data-page="shopping"] .shopping-item:hover{background:var(--cream)}
+body[data-page="shopping"] .shopping-item:focus-within{outline:3px solid var(--green);outline-offset:-3px}
+body[data-page="shopping"] .shopping-item .grow{min-width:0;overflow-wrap:anywhere}
+#my-recipes .recipe .row,.recipe .content .row{gap:16px}
+.slot [data-remove-slot]{margin-top:12px}
+body[data-page="help"] main .panel details{padding-block:0}
+body[data-page="help"] main .panel summary{min-height:48px;padding:12px 8px;line-height:24px;box-sizing:border-box}
+body[data-page="help"] main .panel details>p{padding:0 8px 12px}
+/* Enlarge standalone task links without changing inline prose links. */
+.slot a[href^="recipe.html"],.recipe h3>a,.detail+* a.btn,main>.section>.row>a,main>.section.grid>.panel>a,body[data-page="detail"] main>p>a,#add-plan>a,footer>a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;max-width:100%;overflow-wrap:anywhere}
+.recipe h3>a{display:flex}
+.nav .logo{min-height:44px}
+@media(max-width:760px){
+ button,.btn,.nav .menu,.undo-notice .undo-close,.undo-notice .undo-action,.picker-close{min-height:48px;min-width:48px}
+ input:not([type=checkbox]),select{min-height:48px}
+ .nav .logo{min-height:48px}
+ body[data-page="shopping"] .shopping-item{min-height:56px}
+ body[data-page="help"] main .panel summary{min-height:56px;padding-block:16px}
+ .slot a[href^="recipe.html"],.recipe h3>a,main>.section>.row>a,main>.section.grid>.panel>a,body[data-page="detail"] main>p>a,#add-plan>a,footer>a{min-height:48px}
+}
+
+/* Shopping feedback — existing CookMate palette and native checkbox targets. */
+.shopping-progress-card{background:#f4f7f0;border:1px solid #dce5d8;border-radius:14px;padding:18px;margin-bottom:18px;color:var(--green)}
+.shopping-progress-card h2{font-size:20px;margin:0}.shopping-progress-card #shopping-percent{font-size:24px}
+.shopping-progress-card progress{display:block;width:100%;height:14px;border:0;border-radius:20px;overflow:hidden;background:#dce5d8;margin:12px 0;accent-color:var(--green)}
+.shopping-progress-card progress::-webkit-progress-bar{background:#dce5d8;border-radius:20px}.shopping-progress-card progress::-webkit-progress-value{background:var(--green);border-radius:20px}.shopping-progress-card progress::-moz-progress-bar{background:var(--green);border-radius:20px}
+.shopping-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.shopping-stats strong{display:block;font-size:24px;line-height:1.3}.shopping-stats div{font-size:14px;color:var(--green)}
+.shopping-complete{padding:18px;text-align:center}.shopping-complete strong{font-size:22px}.shopping-complete p,.shopping-review p{margin:4px 0 0}.shopping-complete[hidden]{display:none}
+.shopping-review{background:#f5e6d5;border-left:3px solid var(--brand);border-radius:8px;padding:12px 16px;margin:12px 0;color:var(--brown)}.shopping-review strong{color:var(--brand)}
+.shopping-name{display:inline}.shopping-mark{display:inline-block;margin-left:10px;color:var(--brand);font-size:14px;font-weight:650}.shopping-previous{display:block;font-size:14px;color:var(--muted);font-weight:400}.shopping-item .shopping-name.checked{text-decoration:line-through;color:var(--muted)}
+#reset-check:disabled{opacity:.6;cursor:not-allowed}
+@media(max-width:480px){.shopping-progress-card{padding:12px}.shopping-stats div{font-size:13px}.shopping-progress-card h2{font-size:18px}}
+/* Recipe draft feedback */
+.draft-status{color:var(--green);font-weight:600;margin:4px 0}.draft-status:empty{display:none}.draft-problem{color:#9d2a20;background:#fce4df;border-radius:8px;padding:10px 12px}.draft-resume{background:#e7efe4;color:var(--green);border-radius:10px;padding:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.draft-resume[hidden],.draft-photo[hidden],#draft-warning[hidden]{display:none}.draft-photo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}.draft-photo img{width:100px;height:80px;object-fit:cover;border-radius:8px}
+
+/* Accessibility pass: keep brand colors; strengthen functional boundaries and focus. */
+:root{--control-border:#89776b}
+.picker-option{border-color:var(--control-border)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--green);outline-offset:3px}
+main:focus-visible{outline-offset:-3px}
+.skip{position:fixed;left:12px;top:12px;transform:translateY(-200%);background:white;z-index:2000;padding:12px 16px;border-radius:8px;font-weight:700;text-decoration:underline}
+.skip:focus{transform:none;outline:3px solid var(--green);outline-offset:3px}
+html{scroll-padding-top:100px}
+main a:not(.btn){text-decoration:underline;text-underline-offset:3px}
+.recipe-title,.compact-heading,.day-heading{font-size:20px;line-height:1.3}
+body[data-page="planner"] .day-heading{color:var(--brand)}
+.recipe-title>a{display:flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.slot-label{display:block;font-weight:650;margin-bottom:6px}
+.recipe .content{min-width:0;overflow-wrap:anywhere}
+.recipe:focus-within{outline:2px solid var(--green);outline-offset:2px}
+.validated-form .required-note,.validated-form .field-hint,.validated-form .field-error,.shopping-previous,.shopping-mark,.picker-status,.picker-recommended,.picker-current,.tag,.eyebrow{font-size:0.9375rem;line-height:1.5}
+.hero>div,.detail>div,.grid>*,.filters>*{min-width:0}
+main,dialog{overflow-wrap:anywhere}
+button,.btn{max-width:100%;white-space:normal}
+input[type=file]{max-width:100%;min-width:0}
+#reset-check:disabled{opacity:1;color:var(--muted);border-color:var(--control-border);background:#f4f1ec}
+dialog{max-height:calc(100dvh - 24px);overflow:auto}
+@media(max-width:760px){header{position:relative}html{scroll-padding-top:12px}.nav nav{max-height:none}.recipe-title>a{min-height:48px}.undo-stack{max-height:45dvh}.shopping-stats div{font-size:14px}}
+@media(max-width:360px){main{padding-inline:12px}.panel{padding:14px}.recipe{padding:0}.shopping-stats{gap:4px}.shopping-stats div{font-size:13px}.nav .logo{margin-right:auto}.picker-header h2{font-size:20px}dialog{padding:16px}.actions,.row{gap:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important;animation-iteration-count:1!important}}
+
+.recipe :is(a,button):focus-visible{outline-offset:1px}
+@media(max-width:760px){.nav .logo{max-width:100%}}
