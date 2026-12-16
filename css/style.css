@@ -67,8 +67,10 @@ body[data-page="help"] main .panel details[open] summary::marker { color: var(--
 .nav nav>a,.nav-toggle{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:0;border-radius:9px;color:var(--brown);background:transparent;font-size:15px;font-weight:600;white-space:nowrap}
 .nav-toggle:hover,.nav nav>a:hover{background:var(--cream);filter:none;text-decoration:none}
 .nav-toggle.active,.nav nav>a.active{color:var(--brand);text-decoration:underline;text-underline-offset:5px}
-.nav-chevron{font-size:18px;line-height:1;display:inline-block}
-.nav-toggle[aria-expanded=true] .nav-chevron{transform:rotate(180deg)}
+.nav-toggle{gap:6px}
+.nav-chevron{display:inline-flex;width:12px;height:12px;align-items:center;justify-content:center;flex:0 0 12px;font-size:0;line-height:0}
+.nav-chevron::before{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.nav-toggle[aria-expanded=true] .nav-chevron::before{transform:translateY(2px) rotate(225deg)}
 .nav-dropdown{position:absolute;top:100%;left:0;min-width:210px;padding:6px;background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 20px #382b251a}
 .nav-dropdown[hidden]{display:none!important}
 .nav-group:last-child .nav-dropdown{left:auto;right:0}
