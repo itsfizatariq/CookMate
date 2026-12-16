@@ -42,7 +42,7 @@ $('#header').addEventListener('keydown',e=>{if(e.key!=='Escape')return;const ope
 $('#header').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('#header').contains(e.relatedTarget))closeMobile()});
 mobileNav.addEventListener('change',()=>{const active=document.activeElement;const group=active?.closest('.nav-group');closeMobile();if(mobileNav.matches&&nav.contains(active))menuButton.focus();else if(!mobileNav.matches&&active===menuButton)nav.querySelector('a').focus();else if(group&&active.closest('.nav-dropdown'))group.querySelector('.nav-toggle').focus()});
 $('#nav-logout')?.addEventListener('click',()=>{switchAccount(null);location.href='index.html'});
-$('#footer').innerHTML='CookMate · Your everyday cooking companion · <a href="help.html">Help &amp; About</a>';
+$('#footer').innerHTML='Made with love by Fiza';
 function toast(msg,error=false){let n=$('#toast');n.textContent=msg;$('#toast-live').textContent=msg;n.className='toast notice'+(error?' error':'');n.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>n.hidden=true,4200)}
 // Undo notifications are independent so a second removal does not hide the first.
 const undoRegion=document.createElement('section');
