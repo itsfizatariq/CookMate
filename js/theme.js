@@ -8,7 +8,10 @@
   root.dataset.theme=theme;
   root.style.colorScheme=theme;
   const toggle=document.querySelector('[data-theme-toggle]');
-  if(toggle)toggle.setAttribute('aria-checked',String(theme==='dark'));
+  if(toggle){
+   toggle.setAttribute('aria-checked',String(theme==='dark'));
+   toggle.querySelector('.theme-icon').textContent=theme==='dark'?'☀':'☾';
+  }
  }
  apply(theme);
  document.addEventListener('click',e=>{

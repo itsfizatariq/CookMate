@@ -182,7 +182,12 @@ html{color-scheme:light}
 html[data-theme="dark"]{color-scheme:dark}
 body{background:var(--cream);color:var(--brown)}
 header,footer,.card,.panel,dialog,.nav-dropdown,.meal-picker-trigger,.picker-option,.skip{background:var(--white);color:var(--brown)}
-header{position:sticky;top:0;background:var(--header-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+header{position:sticky;top:0;width:100%;margin-inline:auto;background:var(--header-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:width 260ms ease,top 260ms ease,border-radius 260ms ease,box-shadow 260ms ease}
+header.is-compact{width:min(calc(100% - 32px),1120px);top:12px;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 28px #0003}
+.nav{transition:min-height 260ms ease,padding 260ms ease,gap 260ms ease}
+header.is-compact .nav{min-height:64px;padding:8px 20px;gap:14px}
+header.is-compact .nav .logo{font-size:25px}
+header.is-compact .nav .logo img{height:34px}
 button,.btn{color:var(--button-text)}
 input,select,textarea{background:var(--control-bg);color:var(--brown);border-color:var(--control-border)}
 .hero-art{background:var(--hero-bg)}
@@ -206,6 +211,15 @@ input,select,textarea{background:var(--control-bg);color:var(--brown);border-col
 body[data-page="help"] main .panel p{color:var(--brown)}
 body[data-page="help"] main .panel summary:hover,
 body[data-page="help"] main .panel details[open]{background:var(--cream)}
-.theme-toggle{flex:0 0 auto;min-width:44px;padding:8px 12px;border-color:var(--line);background:var(--white);color:var(--brown);white-space:nowrap}
+.theme-toggle{flex:0 0 auto;width:44px;min-width:44px;padding:8px;border-color:var(--line);background:var(--white);color:var(--brown);font-size:20px;line-height:1}
 a.btn.secondary{background:var(--white);color:var(--brand);border-color:var(--brand)}
-@media(max-width:760px){.theme-toggle{min-height:48px;min-width:48px}}
+@media(max-width:760px){
+ .theme-toggle{min-height:48px;min-width:48px}
+ header.is-compact{width:calc(100% - 32px);top:8px;border-radius:14px}
+ header.is-compact .nav{min-height:64px;padding:8px 12px;gap:8px}
+}
+@media(hover:hover){
+ .card,.panel{transition:transform 180ms ease,box-shadow 180ms ease}
+ .card:hover,.panel:hover{position:relative;z-index:1;transform:translateY(-4px);box-shadow:0 12px 28px #0003,0 0 0 1px var(--line)}
+}
+@media(prefers-reduced-motion:reduce){.card:hover,.panel:hover{transform:none}}

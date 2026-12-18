@@ -31,8 +31,49 @@ const page=document.body.dataset.page, root=$('#main'), params=new URLSearchPara
 // Shared disclosure navigation (native buttons and links, not ARIA application menus).
 const navLink=(url,label,key)=>`<a href="${url}" ${page===key?'class="active" aria-current="page"':''}>${label}</a>`;
 const navGroup=(key,label,active,children)=>`<div class="nav-group"><button type="button" class="nav-toggle${active?' active':''}" aria-expanded="false" aria-controls="nav-${key}">${label}<span class="nav-chevron" aria-hidden="true">⌄</span></button><div class="nav-dropdown" id="nav-${key}" hidden>${children}</div></div>`;
-$('#header').innerHTML=`<div class="nav"><a class="logo" href="index.html" aria-label="CookMate home"><img src="images/cookmate-icon.svg" alt="" width="43" height="40"><span class="logo-word">Cook<span>Mate</span></span></a><button type="button" class="theme-toggle secondary" role="switch" aria-checked="${document.documentElement.dataset.theme==='dark'}" aria-label="Dark theme" data-theme-toggle><span aria-hidden="true">☾</span> Dark mode</button><button type="button" class="menu secondary" aria-expanded="false" aria-controls="nav">Menu <span aria-hidden="true">☰</span></button><nav id="nav" aria-label="Main navigation">${navLink('index.html','Home','home')}${navGroup('recipes','Recipes',['browse','detail','share','saved'].includes(page),navLink('recipes.html','Browse Recipes','browse')+navLink('share.html','Share Recipe','share')+navLink('saved.html','Saved Recipes','saved'))}${navGroup('planner','Meal Planner',['planner','shopping'].includes(page),navLink('planner.html','Weekly Meal Planner','planner')+navLink('shopping.html','Shopping List','shopping'))}${navLink('help.html','Help','help')}${navGroup('account','Account',['login','signup','profile'].includes(page),user()?navLink('profile.html','Profile','profile')+'<button type="button" id="nav-logout">Logout</button>':navLink('login.html','Login','login')+navLink('signup.html','Sign Up','signup'))}</nav></div>`;
-const nav=$('#nav'), menuButton=$('.menu'), toggles=[...nav.querySelectorAll('.nav-toggle')], mobileNav=matchMedia('(max-width: 760px)');
+$('#header').innerHTML=`<div class="nav"><a class="logo" href="index.html" aria-label="CookMate home"><img src="images/cookmate-icon.svg" alt="" width="43" height="40"><span class="logo-word">Cook<span>Mate</span></span></a><button type="button" class="theme-toggle secondary" role="switch" aria-checked="${document.documentElement.dataset.theme==='dark'}" aria-label="Dark theme" data-theme-toggle><span class="theme-icon" aria-hidden="true">${document.documentElement.dataset.theme==='dark'?'☀':'☾'}</span></button><button type="button" class="menu secondary" aria-expanded="false" aria-controls="nav">Menu <span aria-hidden="true">☰</span></button><nav id="nav" aria-label="Main navigation">${navLink('index.html','Home','home')}${navGroup('recipes','Recipes',['browse','detail','share','saved'].includes(page),navLink('recipes.html','Browse Recipes','browse')+navLink('share.html','Share Recipe','share')+navLink('saved.html','Saved Recipes','saved'))}${navGroup('planner','Meal Planner',['planner','shopping'].includes(page),navLink('planner.html','Weekly Meal Planner','planner')+navLink('shopping.html','Shopping List','shopping'))}${navLink('help.html','Help','help')}${navGroup('account','Account',['login','signup','profile'].includes(page),user()?navLink('profile.html','Profile','profile')+'<button type="button" id="nav-logout">Logout</button>':navLink('login.html','Login','login')+navLink('signup.html','Sign Up','signup'))}</nav></div>`;
+const headerElement=$('#header'), nav=$('#nav'), menuButton=$('.menu'), toggles=[...nav.querySelectorAll('.nav-toggle')], mobileNav=matchMedia('(max-width: 760px)');
+let lastHeaderScrollY=window.scrollY, headerScrollPending=false, scrollIntent=0, scrollIntentAt=-Infinity, passiveScrollLockUntil=0, lastTouchY=null;
+function setCompactHeader(compact){
+ if(headerElement.classList.contains('is-compact')===compact)return;
+ headerElement.classList.toggle('is-compact',compact);
+ passiveScrollLockUntil=performance.now()+360;
+}
+function recordScrollIntent(direction){
+ if(!direction)return;
+ scrollIntent=direction;
+ scrollIntentAt=performance.now();
+}
+if(lastHeaderScrollY>80)headerElement.classList.add('is-compact');
+window.addEventListener('wheel',e=>recordScrollIntent(Math.sign(e.deltaY)),{passive:true});
+window.addEventListener('touchstart',e=>{lastTouchY=e.touches[0]?.clientY??null},{passive:true});
+window.addEventListener('touchmove',e=>{
+ const y=e.touches[0]?.clientY;
+ if(y===undefined)return;
+ if(lastTouchY!==null)recordScrollIntent(Math.sign(lastTouchY-y));
+ lastTouchY=y;
+},{passive:true});
+window.addEventListener('touchend',()=>{lastTouchY=null},{passive:true});
+window.addEventListener('keydown',e=>{
+ const target=e.target instanceof Element?e.target:null;
+ if(target?.closest('a,button,input,select,textarea,[contenteditable="true"]'))return;
+ const directions={ArrowDown:1,PageDown:1,End:1,ArrowUp:-1,PageUp:-1,Home:-1};
+ if(directions[e.key])recordScrollIntent(directions[e.key]);
+ else if(e.key===' ')recordScrollIntent(1);
+});
+window.addEventListener('scroll',()=>{
+ if(headerScrollPending)return;
+ headerScrollPending=true;
+ requestAnimationFrame(()=>{
+  const currentScrollY=window.scrollY, delta=currentScrollY-lastHeaderScrollY;
+  const direction=performance.now()-scrollIntentAt<900?scrollIntent:performance.now()<passiveScrollLockUntil?0:Math.abs(delta)>4?Math.sign(delta):0;
+  if(currentScrollY<80)setCompactHeader(false);
+  else if(direction>0)setCompactHeader(true);
+  else if(direction<0)setCompactHeader(false);
+  lastHeaderScrollY=currentScrollY;
+  headerScrollPending=false;
+ });
+},{passive:true});
 function closeGroups(except=null){for(const t of toggles)if(t!==except){t.setAttribute('aria-expanded','false');document.getElementById(t.getAttribute('aria-controls')).hidden=true}}
 function closeMobile(){closeGroups();nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}
 for(const t of toggles)t.addEventListener('click',()=>{const opening=t.getAttribute('aria-expanded')!=='true';closeGroups();if(opening){t.setAttribute('aria-expanded','true');document.getElementById(t.getAttribute('aria-controls')).hidden=false}});
