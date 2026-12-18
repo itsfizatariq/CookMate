@@ -17,10 +17,10 @@ Home (index.html), Sign Up, Login, Browse Recipes, Recipe Details, Share Recipe,
 - Sign up with a demo password → profile → log out → login.
 
 ## HCI features
-Responsive layout, keyboard focus, labelled fields, native form validation, explicit error/success feedback, clear active navigation, confirmation dialogs, large action targets, warm cream and dark terracotta palette. Original local SVG illustrations are included; no remote images or fonts are required.
+Responsive layout, keyboard focus, labelled fields, native form validation, explicit error/success feedback, clear active navigation, confirmation dialogs, large action targets, and persistent light/dark themes with a consistent CookMate palette. Original local SVG illustrations are included; no remote images or fonts are required.
 
 ## Limitations
 This is a local student prototype. All recipes, saved items, meal plans, checks and demo accounts are stored in the same browser's localStorage. Account login is a local demonstration with SHA-256 password digest, not production authentication; never use a real password. Data is shared across local demo accounts, not isolated or synchronized across devices. Recipe sharing publishes to the local collection only. Shopping list groups identical ingredient lines and counts repeated portions; it does not convert units or combine different quantities. The mobile-responsive website is not a separate native mobile app. Browser storage may be cleared by the user.
 
 ## Files
-`css/style.css` — shared responsive styles; `js/data.js` — 12 sample recipes; `js/app.js` — page rendering and interactions; `assets/` — original SVG illustrations.
+`css/style.css` — shared responsive styles and theme colors; `js/theme.js` — early theme initialization and theme switching; `js/data.js` — 12 sample recipes; `js/app.js` — page rendering and interactions; `assets/` — original SVG illustrations.

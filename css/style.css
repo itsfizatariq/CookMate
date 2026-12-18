@@ -154,3 +154,57 @@ dialog{max-height:calc(100dvh - 24px);overflow:auto}
 
 .recipe :is(a,button):focus-visible{outline-offset:1px}
 @media(max-width:760px){.nav .logo{max-width:100%}}
+
+/* Shared light and dark theme colors. */
+:root{
+ color-scheme:light;
+ --cream:#fff8ef;--brown:#382b25;--muted:#6b5b50;--brand:#a7442e;
+ --green:#45634a;--green-strong:#34513a;--green-fill:#45634a;
+ --line:#e5d8ca;--white:#fff;--control-border:#89776b;--control-bg:#fff;
+ --button-text:#fff;--soft-green:#e8efe4;--soft-green-text:#34513a;
+ --soft-success:#e4f0e2;--success-text:#294c30;
+ --soft-error:#fce4df;--error:#9d2a20;--error-text:#8d2018;
+ --soft-orange:#f5e6d5;--photo-bg:#efdfc7;--hero-bg:#e9d9bd;
+ --progress-bg:#dce5d8;--disabled-bg:#f4f1ec;
+}
+:root[data-theme="dark"]{
+ color-scheme:dark;
+ --cream:#1d1917;--brown:#f3e8dc;--muted:#c2b4a8;--brand:#ed987b;
+ --green:#b4d7b6;--green-strong:#34513a;--green-fill:#345c3c;
+ --line:#4b3d34;--white:#2a2420;--control-border:#8b796d;--control-bg:#342c27;
+ --button-text:#241814;--soft-green:#233a29;--soft-green-text:#c1e1c4;
+ --soft-success:#233a29;--success-text:#c1e1c4;
+ --soft-error:#4a2623;--error:#ff9d8e;--error-text:#ffd7d0;
+ --soft-orange:#453426;--photo-bg:#3a3028;--hero-bg:#3a3028;
+ --progress-bg:#394a3b;--disabled-bg:#39322d;
+}
+html{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+body{background:var(--cream);color:var(--brown)}
+header,footer,.card,.panel,dialog,.nav-dropdown,.meal-picker-trigger,.picker-option,.skip{background:var(--white);color:var(--brown)}
+button,.btn{color:var(--button-text)}
+input,select,textarea{background:var(--control-bg);color:var(--brown);border-color:var(--control-border)}
+.hero-art{background:var(--hero-bg)}
+.food{background:var(--photo-bg)}
+.tag,.picker-group h3{background:var(--soft-green);color:var(--soft-green-text)}
+.notice{background:var(--soft-success);color:var(--success-text)}
+.notice.error,.validated-form .validation-summary,.draft-problem{background:var(--soft-error);color:var(--error-text)}
+.error,.validated-form .required-mark,.validated-form .field-error,.validated-form [aria-invalid="true"]{color:var(--error)}
+.validated-form .validation-summary{border-color:var(--error)}
+.validated-form [aria-invalid="true"]{border-color:var(--error)}
+.shopping-progress-card{background:var(--soft-green);border-color:var(--progress-bg);color:var(--soft-green-text)}
+.shopping-progress-card progress,.shopping-progress-card progress::-webkit-progress-bar{background:var(--progress-bg)}
+.shopping-review{background:var(--soft-orange);color:var(--brown)}
+.draft-status,.draft-resume{color:var(--soft-green-text)}
+.draft-resume{background:var(--soft-green)}
+.undo-notice{background:var(--green-fill)}
+.undo-notice .undo-action,.undo-notice .undo-close{background:var(--white);color:var(--green-strong);border-color:var(--white)}
+.picker-option[aria-pressed="true"]{background:var(--soft-green);border-color:var(--green)}
+.meal-picker-trigger{border-color:var(--control-border)}
+#reset-check:disabled{background:var(--disabled-bg)}
+body[data-page="help"] main .panel p{color:var(--brown)}
+body[data-page="help"] main .panel summary:hover,
+body[data-page="help"] main .panel details[open]{background:var(--cream)}
+.theme-toggle{flex:0 0 auto;min-width:44px;padding:8px 12px;border-color:var(--line);background:var(--white);color:var(--brown);white-space:nowrap}
+a.btn.secondary{background:var(--white);color:var(--brand);border-color:var(--brand)}
+@media(max-width:760px){.theme-toggle{min-height:48px;min-width:48px}}
